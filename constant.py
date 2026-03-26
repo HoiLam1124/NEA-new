@@ -7,4 +7,4 @@ BLACK = (0, 0, 0)
 
 x = 100
 y = 100
-WIDTH, HEIGHT = 1000, 400
+WIDTH, HEIGHT = 1000, 900

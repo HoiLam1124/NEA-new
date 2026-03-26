@@ -12,7 +12,7 @@ class Player():
         self.is_sprinting = False
         self.speed_multiplier = 1.0
         self.size = [100, 100]  # width, height
-        self.stamina = Stamina(max_stamina=100, current=100, regen_rate=0.5, drain_rate=1.0)
+        self.stamina = Stamina(max_stamina=100, current=100, regen_rate=0.1, drain_rate=1.0)
         self.health = Health(max_health=500, current=500, hurt_rate=5.0)
         self.attack_cooldown = 0
         self.attack_delay = 20
@@ -150,12 +150,12 @@ class Enemy():
             self.position[1] -= self.speed
 
 
-class Giant(Enemy): # Doraemon
+class Doraemon(Enemy): # Doraemon
     def __init__(self, x, y):
         super().__init__()
         self.position = [x, y]
         self.size = [80, 80]
-        self.speed = 2.5
+        self.speed = 2.0
         self.facing_right = False
 
         try:
@@ -180,4 +180,19 @@ class Giant(Enemy): # Doraemon
         else:
             self.facing_right = False
 
+        super().chase(player)
+
+
+class Giant(Enemy): # Doraemon
+    def __init__(self, x, y):
+        super().__init__()
+        self.position = [x, y]
+        self.size = [100, 100]
+        self.speed = 0.7
+
+
+    def draw_self(self, surface):
+            pygame.draw.rect(surface, (0, 0, 255), (self.position[0], self.position[1], self.size[0], self.size[1]))
+
+    def chase(self, player):
         super().chase(player)

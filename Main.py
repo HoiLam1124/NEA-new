@@ -1,18 +1,7 @@
-import pygame
+from entities import Enemy, Player, Doraemon, Giant
+from constant import *
+from ui import *
 
-from classes import Enemy, Player
-from classes import WHITE, GREEN, YELLOW, PURPLE, RED, BLACK
-from classes import x, y, WIDTH, HEIGHT
-
-
-def main_menu():
-    pygame.display.set_caption("Menu")
-    screen = pygame.display.set_mode((1000, 400))
-
-    while True:
-        screen.fill(WHITE)
-
-        #learn how to blit images for buttons and background
 
 
 def main():
@@ -21,12 +10,18 @@ def main():
     pygame.display.set_caption("Lam's Game")
     clock = pygame.time.Clock()
     player = Player()
-    enemy = Enemy()
+    enemies = [
+        Enemy(),
+        Doraemon(700, 200),
+        Giant(300, 400)
+    ]
     game_running = True
     game_over = False
 
-    #main_menu()
+    if player.health.current <= 0:
+        game_over = True
 
+    #main_menu()
 
     while game_running:
         screen.fill(BLACK)
@@ -34,23 +29,16 @@ def main():
             if event.type == pygame.QUIT:
                 game_running = False
 
+        game_over = player.health.current <= 0
+
         keys = pygame.key.get_pressed()
         shift_pressed = keys[pygame.K_LSHIFT] or keys[pygame.K_RSHIFT]
 
         player.sprint(shift_pressed)
 
-        # INCREASE_IN_SPEED_WHEN_SPRINT = 1.5
-        # MIN_STAMINA_TO_SPRINT = 5  # minimum stamina to allow sprinting
-        #
-        # if shift_pressed and player.stamina.current > MIN_STAMINA_TO_SPRINT:
-        #     current_speed = player.speed * INCREASE_IN_SPEED_WHEN_SPRINT
-        #     player.stamina.use()
-        # else:
-        #     current_speed = player.speed
-        #     player.stamina.recover()
-
         if not game_over:
-            dx, dy = 0, 0
+            dx = 0
+            dy = 0
 
             if keys[pygame.K_RIGHT]:
                 dx += 1
@@ -69,7 +57,13 @@ def main():
         player.draw_self(screen)
         player.draw_stamina_bar(screen)
         player.draw_health_bar(screen)
-        enemy.draw_self(screen)
+
+        for enemy in enemies:
+            if enemy.health.current > 0:
+                enemy.draw_self(screen)
+                enemy.draw_health_bar(screen)
+                enemy.chase(player)
+
         pygame.display.flip()
         clock.tick(60)
     pygame.quit()
@@ -78,4 +72,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

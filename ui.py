@@ -36,6 +36,8 @@ class Button:
         return False
 
 
+
+
 # --- Save Function ---
 def save_game_data(data):
     with open("save_data.json", "w") as f:
@@ -49,26 +51,27 @@ def main_menu(current_game_state):
     screen = pygame.display.set_mode((1000, 400))
 
     # Create the buttons
-    save_btn = Button(400, 100, 200, 50, "Save Game", (50, 150, 50), (80, 200, 80))
-    quit_btn = Button(400, 200, 200, 50, "Back to Game", (70, 70, 70), (100, 100, 100))
+    save_button = Button(400, 100, 200, 50, "Save Game", (50, 150, 50), (80, 200, 80))
+    quit_button = Button(400, 200, 200, 50, "Back to Game", (70, 70, 70), (100, 100, 100))
 
     menu_running = True
     while menu_running:
         screen.fill(WHITE)
 
-        save_btn.draw(screen)
-        quit_btn.draw(screen)
+        save_button.draw(screen)
+        quit_button.draw(screen)
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
                 exit()
 
-            if save_btn.is_clicked(event):
+            if save_button.is_clicked(event):
                 # We use the data passed from main.py
                 save_game_data(current_game_state)
 
-            if quit_btn.is_clicked(event):
+            if quit_button.is_clicked(event):
                 menu_running = False  # This returns us to the main.py loop
 
         pygame.display.update()
+
