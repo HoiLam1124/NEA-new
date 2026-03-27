@@ -1,3 +1,5 @@
+## this the new version updated 27/3
+
 class Potion():
     def __init__(self, name, enhance_rate):
         self.name = name

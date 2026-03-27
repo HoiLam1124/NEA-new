@@ -2,7 +2,7 @@ from entities import Enemy, Player, Doraemon, Giant
 from constant import *
 from ui import *
 
-
+## this the new version updated 27/3
 
 def main():
     pygame.init()

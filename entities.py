@@ -4,6 +4,8 @@ from constant import x, y, WIDTH, HEIGHT, WHITE, PURPLE, YELLOW, RED, GREEN
 from core import Health, Stamina, Attack
 
 
+## this the new version updated 27/3
+
 
 class Player():
     def __init__(self):

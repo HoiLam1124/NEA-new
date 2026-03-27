@@ -2,6 +2,8 @@ import pygame
 import json
 from constant import WHITE
 
+## this the new version updated 27/3
+
 def main_menu():
     pygame.display.set_caption("Menu")
     screen = pygame.display.set_mode((1000, 400))

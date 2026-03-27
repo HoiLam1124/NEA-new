@@ -1,3 +1,5 @@
+## this the new version updated 27/3
+
 class Health():
     def __init__(self, max_health, current, hurt_rate):
         self.max_health = max_health
