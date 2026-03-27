@@ -1,4 +1,4 @@
-## this the new version updated 27/3
+## this the new version updated 27/3.
 
 class Health():
     def __init__(self, max_health, current, hurt_rate):
